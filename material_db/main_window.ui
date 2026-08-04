@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindowCentral</class>
+ <widget class="QWidget" name="MainWindowCentral">
+  <layout class="QVBoxLayout" name="mainLayout">
+   <property name="leftMargin"><number>10</number></property>
+   <property name="topMargin"><number>10</number></property>
+   <property name="rightMargin"><number>10</number></property>
+   <property name="bottomMargin"><number>10</number></property>
+   <item>
+    <layout class="QHBoxLayout" name="commandLayout">
+     <item><widget class="QPushButton" name="initDatabaseButton"><property name="text"><string>初始化数据库</string></property></widget></item>
+     <item><widget class="QPushButton" name="newMaterialButton"><property name="text"><string>新建材料</string></property></widget></item>
+     <item><widget class="QPushButton" name="saveButton"><property name="text"><string>保存</string></property></widget></item>
+     <item><widget class="QPushButton" name="deleteMaterialButton"><property name="text"><string>删除材料</string></property></widget></item>
+     <item><spacer name="commandSpacer"><property name="orientation"><enum>Qt::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property></spacer></item>
+    </layout>
+   </item>
+   <item>
+    <widget class="QSplitter" name="mainSplitter">
+     <property name="orientation"><enum>Qt::Horizontal</enum></property>
+     <widget class="QWidget" name="leftPanel">
+      <layout class="QVBoxLayout" name="leftLayout">
+       <item><widget class="QLineEdit" name="searchEdit"><property name="placeholderText"><string>搜索名称、牌号、类别、供应商</string></property></widget></item>
+       <item><widget class="QListWidget" name="materialList"/></item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="rightPanel">
+      <layout class="QVBoxLayout" name="rightLayout">
+       <item>
+        <layout class="QFormLayout" name="materialFormLayout">
+         <item row="0" column="0"><widget class="QLabel" name="nameLabel"><property name="text"><string>材料名称</string></property></widget></item>
+         <item row="0" column="1"><widget class="QLineEdit" name="nameEdit"/></item>
+         <item row="1" column="0"><widget class="QLabel" name="gradeLabel"><property name="text"><string>牌号</string></property></widget></item>
+         <item row="1" column="1"><widget class="QLineEdit" name="gradeEdit"/></item>
+         <item row="2" column="0"><widget class="QLabel" name="categoryLabel"><property name="text"><string>类别</string></property></widget></item>
+         <item row="2" column="1"><widget class="QLineEdit" name="categoryEdit"/></item>
+         <item row="3" column="0"><widget class="QLabel" name="supplierLabel"><property name="text"><string>供应商</string></property></widget></item>
+         <item row="3" column="1"><widget class="QLineEdit" name="supplierEdit"/></item>
+         <item row="4" column="0"><widget class="QLabel" name="noteLabel"><property name="text"><string>备注</string></property></widget></item>
+         <item row="4" column="1"><widget class="QPlainTextEdit" name="noteEdit"><property name="maximumSize"><size><width>16777215</width><height>80</height></size></property></widget></item>
+        </layout>
+       </item>
+       <item>
+        <layout class="QHBoxLayout" name="propertyCommandLayout">
+         <item><widget class="QLabel" name="propertyTitleLabel"><property name="text"><string>热物性数据</string></property></widget></item>
+         <item><spacer name="propertySpacer"><property name="orientation"><enum>Qt::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property></spacer></item>
+         <item><widget class="QPushButton" name="addPropertyButton"><property name="text"><string>添加温度点</string></property></widget></item>
+         <item><widget class="QPushButton" name="removePropertyButton"><property name="text"><string>删除选中行</string></property></widget></item>
+        </layout>
+       </item>
+       <item>
+        <widget class="QTableWidget" name="propertyTable">
+         <property name="alternatingRowColors"><bool>true</bool></property>
+         <column><property name="text"><string>温度(°C)</string></property></column>
+         <column><property name="text"><string>密度(kg/m3)</string></property></column>
+         <column><property name="text"><string>导热系数(W/mK)</string></property></column>
+         <column><property name="text"><string>比热容(J/kgK)</string></property></column>
+         <column><property name="text"><string>热扩散率(m2/s)</string></property></column>
+         <column><property name="text"><string>线膨胀系数(1/K)</string></property></column>
+         <column><property name="text"><string>来源</string></property></column>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
